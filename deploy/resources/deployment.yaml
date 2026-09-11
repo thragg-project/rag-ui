@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-ui
+  namespace: rag-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-ui
+  template:
+    metadata:
+      labels:
+        app: rag-ui
+    spec:
+      containers:
+        - name: rag-ui
+          image: rag-ui:v0.0.1
+          env:
+            - name: RAG_MANAGER_API_URL
+              value: http://localhost:8000
+#              value: http://data-source-manager.rag-manager.svc.cluster.local
+            - name: RAG_MANAGER_API_PREFIX
+              value: /api/v1
+          ports:
+            - containerPort: 80

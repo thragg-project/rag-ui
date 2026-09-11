@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: hsl(222 47% 11%);
+    background: hsl(210 33% 98%);
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-background bg-hero text-foreground antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
