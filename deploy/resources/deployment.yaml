@@ -18,8 +18,7 @@ spec:
           image: rag-ui:v0.0.1
           env:
             - name: RAG_MANAGER_API_URL
-              value: http://localhost:8000
-#              value: http://data-source-manager.rag-manager.svc.cluster.local
+              value: ""
             - name: RAG_MANAGER_API_PREFIX
               value: /api/v1
           ports:

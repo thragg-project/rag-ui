@@ -3,3 +3,6 @@ build
 *.tsbuildinfo
 .git
 deploy
+.idea
+test-results
+playwright-report
