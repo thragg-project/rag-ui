@@ -1,44 +1,26 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Refine } from "@refinedev/core";
 import { BrowserRouter } from "react-router-dom";
 import { App } from "./App";
-import { dataProvider } from "./providers/data-provider";
+import { Appearance } from "./lib/locale";
 import "./styles.css";
 
-const queryClient = new QueryClient();
+const client = new QueryClient({
+  defaultOptions: {
+    queries: { staleTime: 30_000, retry: false, refetchOnWindowFocus: true },
+    mutations: { retry: false, gcTime: 0 },
+  },
+});
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Refine
-          dataProvider={dataProvider}
-          resources={[
-            {
-              name: "projects",
-              list: "/projects",
-              create: "/projects/create",
-              show: "/projects/:id",
-            },
-            {
-              name: "datasources",
-              list: "/datasources",
-              create: "/datasources/create",
-              show: "/datasources/:id",
-            },
-            {
-              name: "storages",
-              list: "/storages",
-              create: "/storages/create",
-              show: "/storages/:id",
-            },
-          ]}
-        >
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <QueryClientProvider client={client}>
+      <Appearance>
+        <BrowserRouter>
           <App />
-        </Refine>
-      </BrowserRouter>
+        </BrowserRouter>
+      </Appearance>
     </QueryClientProvider>
-  </React.StrictMode>,
+  </StrictMode>,
 );
